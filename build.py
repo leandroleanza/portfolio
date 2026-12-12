@@ -157,11 +157,13 @@ def slideshow(slug, names, depth, controls=True):
 {slides}
     <button class="hit prev-slide" aria-label="Precedente"></button>
     <button class="hit next-slide" aria-label="Successiva"></button>
-    <button class="close-full" aria-label="Mostra anteprime">show thumbnails</button>
   </div>
   <div class="thumbnails" hidden>
 {thumbs}
   </div>
+  <footer class="gallery-controls">
+    <button class="thumbnail-toggle">show thumbnails</button>
+  </footer>
 </main>"""
 
 

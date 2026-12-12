@@ -55,10 +55,9 @@
     if (!t) return;
     if (t.classList.contains('prev-slide')) show(current - 1);
     else if (t.classList.contains('next-slide')) show(current + 1);
-    else if (t.classList.contains('close-full')) closeFull();
     else if (t.classList.contains('thumb')) {
       apply(parseInt(t.getAttribute('data-index'), 10));
-      openFull();
+      openSingle();
     }
   });
 
@@ -68,32 +67,19 @@
     gallery.classList.toggle('show-thumbs', on);
   }
 
-  // Schermo intero: al click su un'anteprima la foto si apre a tutto schermo
-  var full = false;
-  function openFull() {
-    full = true;
-    setThumbs(false);
-    gallery.classList.add('is-full');
-    document.documentElement.classList.add('no-scroll');
-    var el = document.documentElement;
-    try { if (el.requestFullscreen) el.requestFullscreen().catch(function () {}); } catch (err) {}
-  }
-  function closeFull() {
-    full = false;
-    gallery.classList.remove('is-full');
-    document.documentElement.classList.remove('no-scroll');
-    setThumbs(true);
-    try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); } catch (err) {}
-  }
-  document.addEventListener('fullscreenchange', function () {
-    if (!document.fullscreenElement && full) closeFull();
-  });
+  // Al click su un'anteprima la foto si apre in primo piano (come in home), si scorre cliccando;
+  // "show thumbnails" riporta alle anteprime
+  var single = false;
+  function openSingle() { single = true; setThumbs(false); window.scrollTo(0, 0); }
+  function closeSingle() { single = false; setThumbs(true); }
+  var toggleThumbs = gallery.querySelector('.thumbnail-toggle');
+  if (toggleThumbs) toggleThumbs.addEventListener('click', closeSingle);
 
   document.addEventListener('keydown', function (e) {
-    if (!full) return;
+    if (!single) return;
     if (e.key === 'ArrowRight') show(current + 1);
     if (e.key === 'ArrowLeft') show(current - 1);
-    if (e.key === 'Escape') closeFull();
+    if (e.key === 'Escape') closeSingle();
   });
 
   // Swipe
