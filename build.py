@@ -117,7 +117,7 @@ def layout(site, title, body, depth, current, projects, has_books, has_info, bod
 <body class="{body_class}">
 <header class="site-header">
   <h1 class="site-title"><a href="{base}">{esc(site['title'])}</a></h1>
-  <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+  <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="main-nav"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
   <nav id="main-nav" class="main-nav"><ul>
 {nav}
   </ul></nav>

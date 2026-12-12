@@ -143,3 +143,25 @@ ul { list-style: none; margin: 0; padding: 0; }
 .gallery.show-thumbs .gallery-controls { display: none; }
 .gallery-controls { justify-content: flex-start; }
 .thumb { cursor: pointer; }
+
+/* Icona hamburger: tre linee -> X quando il menu e' aperto */
+.menu-toggle { width: 28px; height: 20px; position: relative; padding: 0; align-self: center; }
+.menu-toggle .bar {
+  position: absolute; left: 3px; right: 3px; height: 1.5px; background: #121212; border-radius: 1px;
+  transition: transform .3s ease, opacity .2s ease, top .3s ease;
+}
+.menu-toggle .bar:nth-child(1) { top: 5px; }
+.menu-toggle .bar:nth-child(2) { top: 10px; }
+.menu-toggle .bar:nth-child(3) { top: 15px; }
+.menu-toggle[aria-expanded="true"] .bar:nth-child(1) { top: 10px; transform: rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .bar:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] .bar:nth-child(3) { top: 10px; transform: rotate(-45deg); }
+
+/* Mobile: immagini responsive */
+@media (max-width: 760px) {
+  .gallery { padding-left: var(--gutter); padding-right: var(--gutter); }
+  .slide img { width: auto; max-width: 100%; height: auto; max-height: calc(100vh - 150px); margin: 0 auto 0 0; display: block; }
+  .thumbnails { --thumb-h: 120px; gap: 8px; }
+  .thumb { height: var(--thumb-h); max-width: 100%; }
+  .thumb img { height: var(--thumb-h); max-width: 100%; object-fit: cover; }
+}
