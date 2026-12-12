@@ -25,8 +25,7 @@
   var slides = [].slice.call(gallery.querySelectorAll('.slide'));
   var nums = [].slice.call(gallery.querySelectorAll('.num'));
   var thumbsWrap = gallery.querySelector('.thumbnails');
-  var toggleThumbs = gallery.querySelector('.thumbnail-toggle');
-  var current = 0;
+    var current = 0;
 
   var token = 0;
 
@@ -56,8 +55,10 @@
     if (!t) return;
     if (t.classList.contains('prev-slide')) show(current - 1);
     else if (t.classList.contains('next-slide')) show(current + 1);
-    else if (t.classList.contains('num') || t.classList.contains('thumb')) {
-      show(parseInt(t.getAttribute('data-index'), 10));
+    else if (t.classList.contains('close-full')) closeFull();
+    else if (t.classList.contains('thumb')) {
+      apply(parseInt(t.getAttribute('data-index'), 10));
+      openFull();
     }
   });
 
@@ -66,11 +67,33 @@
     thumbsWrap.hidden = !on;
     gallery.classList.toggle('show-thumbs', on);
   }
-  if (toggleThumbs) toggleThumbs.addEventListener('click', function () { setThumbs(thumbsWrap.hidden); });
+
+  // Schermo intero: al click su un'anteprima la foto si apre a tutto schermo
+  var full = false;
+  function openFull() {
+    full = true;
+    setThumbs(false);
+    gallery.classList.add('is-full');
+    document.documentElement.classList.add('no-scroll');
+    var el = document.documentElement;
+    try { if (el.requestFullscreen) el.requestFullscreen().catch(function () {}); } catch (err) {}
+  }
+  function closeFull() {
+    full = false;
+    gallery.classList.remove('is-full');
+    document.documentElement.classList.remove('no-scroll');
+    setThumbs(true);
+    try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); } catch (err) {}
+  }
+  document.addEventListener('fullscreenchange', function () {
+    if (!document.fullscreenElement && full) closeFull();
+  });
 
   document.addEventListener('keydown', function (e) {
+    if (!full) return;
     if (e.key === 'ArrowRight') show(current + 1);
     if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'Escape') closeFull();
   });
 
   // Swipe

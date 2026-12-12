@@ -120,12 +120,15 @@ def layout(site, title, body, depth, current, projects, has_books, has_info, bod
 """
 
 
+LOAD = {True: 'loading="eager"', False: 'loading="lazy"'}
+
+
 def slideshow(slug, names, depth, controls=True):
     base = "../" * depth
     n = len(names)
     slides = "\n".join(
         f'<figure class="slide{" is-active" if i == 0 else ""}" data-index="{i}">'
-        f'<img src="{base}img/{slug}/{esc(name)}" alt="" {"loading=\"eager\"" if i < 2 else "loading=\"lazy\""}></figure>'
+        f'<img src="{base}img/{slug}/{esc(name)}" alt="" {LOAD[i < 2]}></figure>'
         for i, name in enumerate(names)
     )
     thumbs = "\n".join(
@@ -145,13 +148,11 @@ def slideshow(slug, names, depth, controls=True):
 {slides}
     <button class="hit prev-slide" aria-label="Precedente"></button>
     <button class="hit next-slide" aria-label="Successiva"></button>
+    <button class="close-full" aria-label="Chiudi">close</button>
   </div>
   <div class="thumbnails" hidden>
 {thumbs}
   </div>
-  <footer class="gallery-controls">
-    <button class="thumbnail-toggle">show thumbnails</button>
-  </footer>
 </main>"""
 
 
