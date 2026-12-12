@@ -14,6 +14,7 @@ Struttura attesa:
 
 Uso: python3 build.py   (scrive l'output in ./docs, pronto per GitHub Pages)
 """
+import hashlib
 import html
 import json
 import re
@@ -23,6 +24,14 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 CONTENT = ROOT / "content"
 OUT = ROOT / "docs"
+def asset_version():
+    h = hashlib.md5()
+    for p in sorted((ROOT / "assets").glob("*")):
+        h.update(p.read_bytes())
+    return h.hexdigest()[:8]
+
+
+VER = asset_version()
 IMG_EXT = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg"}
 
 
@@ -103,7 +112,7 @@ def layout(site, title, body, depth, current, projects, has_books, has_info, bod
 <link rel="icon" href="{base}assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{base}assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="{base}assets/favicon.png">
-<link rel="stylesheet" href="{base}assets/style.css">
+<link rel="stylesheet" href="{base}assets/style.css?v={VER}">
 </head>
 <body class="{body_class}">
 <header class="site-header">
@@ -114,7 +123,7 @@ def layout(site, title, body, depth, current, projects, has_books, has_info, bod
   </ul></nav>
 </header>
 {body}
-<script src="{base}assets/site.js"></script>
+<script src="{base}assets/site.js?v={VER}"></script>
 </body>
 </html>
 """
@@ -148,7 +157,7 @@ def slideshow(slug, names, depth, controls=True):
 {slides}
     <button class="hit prev-slide" aria-label="Precedente"></button>
     <button class="hit next-slide" aria-label="Successiva"></button>
-    <button class="close-full" aria-label="Chiudi">close</button>
+    <button class="close-full" aria-label="Mostra anteprime">show thumbnails</button>
   </div>
   <div class="thumbnails" hidden>
 {thumbs}
