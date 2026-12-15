@@ -23,7 +23,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 CONTENT = ROOT / "content"
-OUT = ROOT / "docs"
+import os
+OUT = Path(os.environ["OUT_DIR"]) if os.environ.get("OUT_DIR") else ROOT / "docs" / "photography"
+SUF = "index.html" if os.environ.get("LINK_INDEX") else ""
+SHARED = os.environ.get("SHARED_DIR", "..")  # cartella dei file in comune (slide.css/js, landing), relativa alla radice del sito foto
 def asset_version():
     h = hashlib.md5()
     for p in sorted((ROOT / "assets").glob("*")):
@@ -90,20 +93,20 @@ def layout(site, title, body, depth, current, projects, has_books, has_info, bod
     nav_parts = []
     if projects:
         is_open = any(p["slug"] == current for p in projects)
-        subs = "\n".join(link(p["title"], f"{base}{p['slug']}/", p["slug"]) for p in projects)
+        subs = "\n".join(link(p["title"], f"{base}{p['slug']}/{SUF}", p["slug"]) for p in projects)
         nav_parts.append(
             f'<li class="has-sub{" open" if is_open else ""}">'
             f'<button class="sub-toggle" aria-expanded="{"true" if is_open else "false"}">Projects</button>'
             f'<div class="submenu"><ul>\n{subs}\n</ul></div></li>'
         )
     if has_books:
-        nav_parts.append(link("Books", f"{base}books/", "books"))
+        nav_parts.append(link("Books", f"{base}books/{SUF}", "books"))
     if has_info:
-        nav_parts.append(link("Info", f"{base}info/", "info"))
+        nav_parts.append(link("Info", f"{base}info/{SUF}", "info"))
     nav = "\n".join(nav_parts)
     page_title = site["title"] if not title else f"{title} — {site['title']}"
     return f"""<!doctype html>
-<html lang="{esc(site.get('lang', 'it'))}">
+<html lang="{esc(site.get('lang', 'en'))}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -113,10 +116,12 @@ def layout(site, title, body, depth, current, projects, has_books, has_info, bod
 <link rel="icon" href="{base}assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="{base}assets/favicon.png">
 <link rel="stylesheet" href="{base}assets/style.css?v={VER}">
+<link rel="stylesheet" href="{base}{SHARED}/slide.css">
+<script src="{base}{SHARED}/slide.js"></script>
 </head>
 <body class="{body_class}">
 <header class="site-header">
-  <h1 class="site-title"><a href="{base}">{esc(site['title'])}</a></h1>
+  <h1 class="site-title"><a href="{base}{SHARED}/" data-slide title="Back to the start">{esc(site['title'])}</a></h1>
   <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="main-nav"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
   <nav id="main-nav" class="main-nav"><ul>
 {nav}
@@ -155,8 +160,8 @@ def slideshow(slug, names, depth, controls=True):
     return f"""<main class="gallery" data-count="{n}">
   <div class="slideshow">
 {slides}
-    <button class="hit prev-slide" aria-label="Precedente"></button>
-    <button class="hit next-slide" aria-label="Successiva"></button>
+    <button class="hit prev-slide" aria-label="Previous"></button>
+    <button class="hit next-slide" aria-label="Next"></button>
   </div>
   <div class="thumbnails" hidden>
 {thumbs}
@@ -175,10 +180,7 @@ def main():
         shutil.rmtree(OUT)
     OUT.mkdir()
     shutil.copytree(ROOT / "assets", OUT / "assets")
-    (OUT / ".nojekyll").write_text("")
-    if (ROOT / "CNAME").exists():
-        shutil.copy2(ROOT / "CNAME", OUT / "CNAME")
-
+    
     # progetti
     projects = []
     pdir = CONTENT / "projects"

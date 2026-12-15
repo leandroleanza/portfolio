@@ -1,0 +1,347 @@
+/* Layout: header chiaro, hero con video in loop, testo di presentazione, riquadro showreel, footer scuro. */
+:root {
+  --bg: #f4f2ee;
+  --ink: #f5f2ed;
+  --dark: #121212;
+  --muted: rgba(245, 242, 237, 0.78);
+  --grad: linear-gradient(to bottom, #d89efc 0%, #e29ee5 16.67%, #ec9ece 33.33%, #ff9ea0 50%, #ec9ece 66.67%, #e29ee5 83.33%, #d89efc 100%);
+  --placeholder: #d9d6d1;
+  --accent: #ff5c1f;
+  --pad: clamp(20px, 5.5vw, 80px);
+  --font: "DM Sans Variable", "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-text: "Rubik Variable", "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: #ec9ece; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--grad) 0 0 / 100% 2400px repeat-y;
+  --base-anim: onda 40s linear infinite;
+  animation: var(--base-anim);
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 400;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* Header */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px var(--pad);
+}
+.brand { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+.site-nav { display: flex; gap: 40px; font-size: 16px; font-weight: 500; }
+.site-nav a { padding: 4px 0; border-bottom: 2px solid transparent; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { border-bottom-color: var(--ink); }
+
+/* Hero con video in loop */
+.hero {
+  position: relative;
+  height: clamp(460px, 52.8vw, 760px);
+  background: #212121;
+  color: #fff;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+.hero video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0) 60%);
+  pointer-events: none;
+}
+.hero h1 {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 0 var(--pad) clamp(32px, 5vw, 72px);
+  font-size: clamp(40px, 7.2vw, 104px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.proto-note {
+  position: absolute;
+  z-index: 2;
+  top: 20px;
+  left: var(--pad);
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Testo di presentazione */
+.intro { padding: clamp(56px, 6.7vw, 96px) var(--pad) clamp(40px, 5vw, 72px); }
+.intro p {
+  margin: 0;
+  font-size: clamp(18px, 1.67vw, 24px);
+  line-height: 1.08;
+  letter-spacing: 0;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+.intro p + p { margin-top: 1em; }
+.intro .hi { font-size: clamp(27px, 2.5vw, 36px); text-align: center; margin-bottom: 1.75em; }
+.intro .hi + p { margin-top: 0; }
+
+/* Showreel */
+.showreel { padding: 0 var(--pad) clamp(64px, 6.7vw, 96px); }
+.player {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--placeholder);
+}
+.player video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
+.play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--dark);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.play:hover { transform: scale(1.06); background: var(--accent); }
+.play svg { width: 28px; height: 28px; margin-left: 4px; }
+.player.is-playing .play { display: none; }
+
+/* Footer */
+.site-footer {
+  background: transparent;
+  color: #fff;
+  padding: clamp(64px, 8.3vw, 120px) var(--pad) 48px;
+}
+.site-footer .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  font-size: 14px;
+}
+.site-footer .copy { color: inherit; }
+.site-footer .links { display: flex; gap: 32px; font-weight: 500; }
+.site-footer a:hover { color: var(--accent); }
+
+/* Contatti */
+.contact { padding: clamp(64px, 8.3vw, 120px) var(--pad) clamp(80px, 11vw, 160px); }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.contact h1 {
+  margin: 40px 0 0;
+  font-size: clamp(48px, 8.3vw, 120px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.contact .lead { margin: 40px 0 0; font-size: clamp(20px, 1.8vw, 26px); color: var(--muted); }
+.cta {
+  display: inline-block;
+  margin-top: 40px;
+  padding: 20px 32px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--dark);
+  font-size: 20px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.cta:hover { background: var(--dark); color: #fff; }
+.info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 48px;
+  margin-top: 64px;
+  padding-top: 48px;
+  border-top: 1px solid var(--ink);
+}
+.info dt { margin: 0 0 8px; font-size: 14px; font-weight: 500; color: var(--accent); }
+.info dd { margin: 0; font-size: 20px; font-weight: 600; overflow-wrap: anywhere; }
+.info a:hover { text-decoration: underline; }
+
+@media (max-width: 720px) {
+  .site-nav { gap: 24px; }
+  .info { grid-template-columns: 1fr; }
+  .play { width: 72px; height: 72px; margin: -36px 0 0 -36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Progetti in home: due quadrati affiancati, larghi come lo showreel */
+.progetti {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(16px, 2.2vw, 32px);
+  padding: 0 var(--pad) clamp(64px, 6.7vw, 96px);
+}
+.card { display: block; min-width: 0; }
+.card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  border-radius: 16px;
+  background: var(--placeholder);
+  transition: transform 0.35s ease;
+}
+.card:hover img { transform: scale(1.015); }
+.card h2 { margin: 20px 0 6px; font-size: clamp(20px, 2vw, 28px); font-weight: 600; letter-spacing: -0.02em; }
+.card p { margin: 0; font-size: clamp(14px, 1.2vw, 17px); color: var(--muted); }
+
+/* Pagina progetto */
+.project { padding-bottom: clamp(48px, 6vw, 96px); }
+.p-head { padding: clamp(24px, 4.4vw, 64px) var(--pad) clamp(24px, 2.2vw, 32px); }
+.back { font-size: 16px; font-weight: 500; color: var(--muted); }
+.back:hover { color: var(--ink); }
+.p-head h1 { margin: 16px 0 12px; font-size: clamp(40px, 6.1vw, 88px); font-weight: 600; line-height: 1.04; letter-spacing: -0.04em; text-wrap: balance; }
+.p-head .sub { margin: 0; font-size: clamp(18px, 1.8vw, 26px); color: var(--muted); }
+.p-player { padding-top: clamp(16px, 1.1vw, 16px); }
+.gallery { column-count: 2; column-gap: clamp(16px, 2.2vw, 32px); padding: clamp(16px, 1.1vw, 16px) var(--pad) 0; }
+.gallery figure { margin: 0 0 clamp(16px, 2.2vw, 32px); break-inside: avoid; border-radius: 16px; overflow: hidden; background: var(--placeholder); aspect-ratio: var(--r); }
+.gallery img, .gallery video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.p-info { display: grid; grid-template-columns: minmax(200px, 360px) 1fr; gap: clamp(32px, 4.4vw, 64px); padding: clamp(32px, 3.3vw, 48px) var(--pad); }
+.p-info.p-info { padding-top: clamp(48px, 5vw, 72px); }
+.meta { margin: 0; display: grid; gap: 28px; align-content: start; }
+.meta dt { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.meta dd { margin: 0; }
+.meta ul { list-style: none; margin: 0; padding: 0; font-size: 18px; font-weight: 500; line-height: 1.55; }
+.p-info .text { max-width: 856px; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.6; }
+.p-info .text p { margin: 0 0 20px; }
+.p-tags { padding: 0 var(--pad); }
+.p-tags h2 { margin: 0 0 16px; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.chips li { padding: 8px 16px; border: 1.5px solid var(--placeholder); border-radius: 999px; font-size: 15px; }
+
+@media (max-width: 720px) {
+  .progetti { grid-template-columns: minmax(0, 1fr); }
+  .gallery { column-count: 1; }
+  .p-info { grid-template-columns: 1fr; }
+}
+
+.p-text { padding: clamp(8px, 1.1vw, 16px) var(--pad) clamp(24px, 3.3vw, 48px); }
+.p-text .text { max-width: none; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.6; }
+.p-text .text p { margin: 0 0 20px; }
+.p-text .text p:last-child { margin-bottom: 0; }
+.p-text .text p.role { max-width: 856px; }
+
+/* Titolo sopra l'anteprima dello showreel: sparisce quando parte il video */
+.player-title {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 0 clamp(20px, 2.5vw, 36px) clamp(20px, 2.5vw, 36px);
+  font-size: clamp(40px, 7.2vw, 104px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  pointer-events: none;
+  z-index: 1;
+}
+.player::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0) 55%);
+  pointer-events: none;
+}
+.player.is-playing .player-title, .player.is-playing::after { display: none; }
+
+/* Onda del gradiente: scorre piano dall'alto verso il basso, senza stacco (il gradiente è specchiato). */
+@keyframes onda { from { background-position: 0 0; } to { background-position: 0 2400px; } }
+
+/* Grana fine da pellicola sopra tutto: leggerissima, si muove a scatti lenti. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -64px;
+  z-index: 100;
+  pointer-events: none;
+  background: url("assets/grana.png") 0 0 / 320px 320px repeat;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  animation: grana 0.9s steps(1) infinite;
+}
+@keyframes grana {
+  0%   { transform: translate(0, 0); }
+  17%  { transform: translate(-37px, 23px); }
+  33%  { transform: translate(21px, -41px); }
+  50%  { transform: translate(-19px, -12px); }
+  67%  { transform: translate(44px, 30px); }
+  83%  { transform: translate(-28px, 47px); }
+}
+
+/* Contatti: bottone bianco con testo ritagliato (trasparente) e link social come icone */
+.cta { padding: 0; background: none; border-radius: 0; line-height: 0; transition: opacity 0.2s ease, transform 0.2s ease; }
+.cta svg { display: block; width: min(440px, 100%); height: auto; }
+.cta:hover { background: none; opacity: 0.88; transform: translateY(-2px); }
+.info { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; }
+.reach { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 40px; }
+.reach .cta { margin-top: 0; flex: 0 1 440px; min-width: 0; }
+.socials { list-style: none; margin: 0; padding: 0; display: flex; gap: 16px; }
+.socials a { display: block; width: 76px; height: 76px; line-height: 0; transition: opacity 0.2s ease, transform 0.2s ease; }
+.socials a:hover { opacity: 0.88; transform: translateY(-2px); text-decoration: none; }
+.socials svg { display: block; width: 76px; height: 76px; }
+.info .base { margin: 0; font-size: 20px; font-weight: 600; }
+
+/* Contatti: il footer resta in fondo alla pagina anche quando il contenuto è corto */
+body:has(> main.contact) { display: flex; flex-direction: column; min-height: 100vh; }
+body:has(> main.contact) > main.contact { flex: 1 0 auto; }
+body:has(> main.contact) > .site-footer { flex-shrink: 0; }
+
+/* Progetto con video sotto la galleria: stessa distanza delle schede, spazio prima del footer */
+.gallery + .p-player { padding-top: 0; padding-bottom: clamp(16px, 2.2vw, 32px); }
+
+/* Alone bianco morbido su immagini e video (uguale all'effetto "Ombra bianca media" in Figma) */
+:root { --glow: 4px 4px 70px 34px rgba(255, 255, 255, 0.25); }
+.card img, .player, .gallery figure { box-shadow: var(--glow); }
+
+/* Video verticale dentro la galleria (progetto Yoox): riempie il riquadro 4:5, l'alone sta sul riquadro */
+.gallery figure .player { height: 100%; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+
+/* Testi descrittivi in Rubik (titoli e menu restano DM Sans) */
+.intro p, .contact .lead, .card p, .p-head .sub, .p-text .text, .info .base { font-family: var(--font-text); }
+
