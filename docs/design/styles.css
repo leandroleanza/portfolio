@@ -345,3 +345,13 @@ body:has(> main.contact) > .site-footer { flex-shrink: 0; }
 /* Testi descrittivi in Rubik (titoli e menu restano DM Sans) */
 .intro p, .contact .lead, .card p, .p-head .sub, .p-text .text, .info .base { font-family: var(--font-text); }
 
+
+/* Playground: mosaico a colonne, ogni immagine nelle sue proporzioni */
+.playground-page .p-head .sub { max-width: 46ch; }
+.gallery.mosaic { column-count: 3; }
+@media (max-width: 1000px) { .gallery.mosaic { column-count: 2; } }
+@media (max-width: 720px) { .gallery.mosaic { column-count: 1; } }
+@media (max-width: 560px) {
+  .site-header { flex-wrap: wrap; row-gap: 10px; }
+  .site-nav { gap: 20px; font-size: 15px; }
+}
