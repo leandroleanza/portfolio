@@ -59,6 +59,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
   width: 100%;
   height: 100%;
   object-fit: cover;
+  opacity: 0.85;
 }
 .hero::after {
   content: "";
