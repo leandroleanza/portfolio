@@ -112,9 +112,10 @@ def layout(site, title, body, depth, current, projects, has_books, has_info, bod
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(page_title)}</title>
 <meta name="description" content="{esc(site.get('description', ''))}">
-<link rel="icon" href="{base}assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="{base}assets/favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="{base}assets/favicon.png">
+<link rel="icon" href="{base}{SHARED}/favicon.ico" sizes="48x48">
+<link rel="icon" href="{base}{SHARED}/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="{base}{SHARED}/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="{base}{SHARED}/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/style.css?v={VER}">
 <link rel="stylesheet" href="{base}{SHARED}/slide.css">
 <script src="{base}{SHARED}/slide.js"></script>
