@@ -17,12 +17,13 @@
     }
   }
 
-  // Riquadro showreel: il tasto avvia il video con audio e controlli.
-  var player = document.querySelector(".player");
-  if (player) {
+  // Riquadri video: il tasto avvia il video con audio e controlli.
+  document.querySelectorAll(".player").forEach(function (player) {
     var video = player.querySelector("video");
     var btn = player.querySelector(".play");
+    if (!video || !btn) return;
     btn.addEventListener("click", function () {
+      document.querySelectorAll(".player.is-playing video").forEach(function (v) { if (v !== video) v.pause(); });
       video.muted = false;
       video.setAttribute("controls", "");
       player.classList.add("is-playing");
@@ -34,7 +35,7 @@
       video.currentTime = 0;
       player.classList.remove("is-playing");
     });
-  }
+  });
 })();
 
 // Animazioni delle pagine progetto: partono quando entrano nello schermo e si fermano quando escono.

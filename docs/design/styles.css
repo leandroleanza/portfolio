@@ -363,3 +363,22 @@ body:has(> main.contact) > .site-footer { flex-shrink: 0; }
   .gallery.mosaic figure { will-change: transform; position: relative; }
   body.playground { overflow-x: clip; }
 }
+
+/* Home: titolo "Handpicked projects" e link "See all projects" */
+.handpicked { padding: 0 var(--pad) clamp(28px, 3vw, 44px); }
+.handpicked h2 { margin: 0; text-align: center; font-size: clamp(27px, 2.5vw, 36px); line-height: 1.08; font-weight: 400; letter-spacing: 0; }
+.progetti.has-more { padding-bottom: clamp(36px, 4vw, 56px); }
+.see-all { margin: 0; padding: 0 var(--pad) clamp(64px, 6.7vw, 96px); text-align: center; font-family: var(--font-text); font-size: clamp(18px, 1.67vw, 24px); }
+.see-all a { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; transition: opacity .2s; }
+.see-all a:hover { opacity: 0.6; }
+
+/* Pagine progetto a righe: i riquadri di una riga hanno la stessa altezza, la larghezza segue le proporzioni (--g = larghezza/altezza) */
+.gallery.rows { column-count: auto; display: flex; flex-direction: column; gap: clamp(16px, 2.2vw, 32px); }
+.gallery.rows .row { display: flex; gap: clamp(16px, 2.2vw, 32px); align-items: stretch; }
+.gallery.rows figure { margin: 0; flex: var(--g) 1 0%; aspect-ratio: auto; min-width: 0; }
+.gallery.rows figure video { aspect-ratio: var(--g); height: auto; }
+.gallery.rows figure.has-player .player { aspect-ratio: var(--g); height: auto; }
+@media (max-width: 600px) {
+  .gallery.rows .row { flex-direction: column; }
+  .gallery.rows figure { flex: none; width: 100%; }
+}
