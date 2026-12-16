@@ -30,8 +30,13 @@
 <main class="projects-page">
   <div class="p-head">
     <h1>Projects</h1>
+    <div class="proj-tabs" role="tablist" aria-label="Project categories">
+      <button type="button" role="tab" id="tab-commercial" aria-controls="commercial" aria-selected="true">Commercial</button>
+      <span class="bar" aria-hidden="true"></span>
+      <button type="button" role="tab" id="tab-personal" aria-controls="personal" aria-selected="false">Personal</button>
+    </div>
   </div>
-  <section class="progetti" aria-label="Projects">
+  <section class="progetti" id="commercial" role="tabpanel" aria-labelledby="tab-commercial" aria-label="Commercial projects">
     <a class="card" href="terranova.html">
       <img src="assets/cover-terranova.jpg" width="1080" height="1080" alt="Terranova, 3D snow globe with Christmas carousels" loading="lazy">
       <h2>Terranova</h2>
@@ -68,6 +73,33 @@
       <p>Luxury Brands Advertising</p>
     </a>
   </section>
+  <section class="progetti" id="personal" role="tabpanel" aria-labelledby="tab-personal" aria-label="Personal projects" hidden>
+    <a class="card" href="ode-to-nature.html">
+      <img src="assets/cover-ode-to-nature.jpg" width="1080" height="1080" alt="Ode to Nature, field of pink and red flowers in 3D" loading="lazy">
+      <h2>Ode to Nature</h2>
+      <p>3D Art, Illustration, Concept Art</p>
+    </a>
+    <a class="card" href="somehow.html">
+      <img src="assets/cover-somehow.jpg" width="1080" height="1080" alt="Somehow, illustrated scene with a lone figure between violet and red buildings" loading="lazy">
+      <h2>Somehow</h2>
+      <p>Illustration, Concept Art, Creative Direction</p>
+    </a>
+    <a class="card" href="sonata-de-grillo.html">
+      <img src="assets/cover-sonata-de-grillo.jpg" width="1080" height="1080" alt="Sonata de Grillo, 3D house among pink blossoming trees" loading="lazy">
+      <h2>Sonata de Grillo</h2>
+      <p>Illustration, 3D Art, Game Design</p>
+    </a>
+    <a class="card" href="automotive-portfolio.html">
+      <img src="assets/cover-automotive-portfolio.jpg" width="1080" height="1080" alt="Automotive Portfolio, yellow sports car on a city street at dusk" loading="lazy">
+      <h2>Automotive Portfolio</h2>
+      <p>Advertising, Automotive Design, Illustration, Blender 3D</p>
+    </a>
+    <a class="card" href="travelling-without-moving.html">
+      <img src="assets/cover-travelling-without-moving.jpg" width="1080" height="1080" alt="Travelling Without Moving, illustrated map in orange and yellow with a winding road" loading="lazy">
+      <h2>Travelling Without Moving</h2>
+      <p>Illustration, Graphic Design, Art Direction</p>
+    </a>
+  </section>
 </main>
 
 <footer class="site-footer">
@@ -80,6 +112,6 @@
     </span>
   </div>
 </footer>
-
+<script src="main.js"></script>
 </body>
 </html>
