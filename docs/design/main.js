@@ -21,23 +21,33 @@ try { window.__motionPaused = sessionStorage.getItem("motionPaused") === "1"; } 
     }
   }
 
-  // Riquadri video: il tasto avvia il video con audio e controlli.
+  // Riquadri video: tasto play/pausa al centro (stesso stile del pulsante dell'hero).
+  var PLAY_D = "M8 5.5v13l10.5-6.5z", PAUSE_D = "M7 5h3.5v14H7zM13.5 5H17v14h-3.5z";
+  function setIcon(btn, play) {
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" class="' + (play ? "is-play" : "is-pause") + '"><path fill="currentColor" d="' + (play ? PLAY_D : PAUSE_D) + '"/></svg>';
+    var l = (play ? "Play" : "Pause") + " video"; btn.setAttribute("aria-label", l); btn.title = l;
+  }
   document.querySelectorAll(".player").forEach(function (player) {
     var video = player.querySelector("video");
     var btn = player.querySelector(".play");
     if (!video || !btn) return;
+    setIcon(btn, true);
     btn.addEventListener("click", function () {
+      if (player.classList.contains("is-playing") && !video.paused) { video.pause(); return; }
       document.querySelectorAll(".player.is-playing video").forEach(function (v) { if (v !== video) v.pause(); });
       video.muted = false;
       video.setAttribute("controls", "");
       player.classList.add("is-playing");
       var p = video.play();
-      if (p && p.catch) p.catch(function () { player.classList.remove("is-playing"); });
+      if (p && p.catch) p.catch(function () { player.classList.remove("is-playing"); setIcon(btn, true); });
     });
+    video.addEventListener("play", function () { player.classList.remove("is-paused"); setIcon(btn, false); });
+    video.addEventListener("pause", function () { if (video.ended || !player.classList.contains("is-playing")) return; player.classList.add("is-paused"); setIcon(btn, true); });
     video.addEventListener("ended", function () {
       video.removeAttribute("controls");
       video.currentTime = 0;
-      player.classList.remove("is-playing");
+      player.classList.remove("is-playing", "is-paused");
+      setIcon(btn, true);
     });
   });
 })();
